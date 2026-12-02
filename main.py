@@ -1,36 +1,37 @@
-"""Smoky miso-butter fried rice -- make.fun program/v1 entry.
+#!/usr/bin/env python3
+"""Write the v2 fried rice recipe to /output/entry.txt.
 
-Writes one complete fried rice recipe (the upgrade: a miso-butter glaze
-over a wok-crisped rice crust) to /output/entry.txt.
+v2 hook: charred corn + gochujang + brown butter -- a sweet-heat,
+nutty finish over a wok-crisped rice crust. Distinct from v1's
+miso-butter angle (crowded in round 1).
 """
-
 import os
-from pathlib import Path
 
-RECIPE = """SMOKY MISO-BUTTER FRIED RICE (2 cups cold cooked rice)
+RECIPE = """CHARRED CORN & GOCHUJANG FRIED RICE (2 cups cold cooked rice)
 
-Sauce: 1 tbsp white miso, 1 tbsp soy, 1 tsp honey, 1 tsp rice vinegar, 1 tsp sesame oil -- whisk.
-Also: 150g chicken thigh, 2 eggs, 1 cup peas and carrots, 3 spring onions, 3 garlic cloves, 1 tsp grated ginger, chilli crisp, butter.
+Sauce: 1 tbsp gochujang, 1 tbsp soy, 1 tsp honey, 1 tsp rice vinegar, 1 tsp sesame oil -- whisk.
+Also: 150g lap cheong, 2 eggs, 1 cup corn, 3 spring onions, 3 garlic cloves, 1 tsp ginger, 2 tbsp butter.
 
-1. Heat 1 tbsp oil in a wok on high, 1 min. Fry chicken 3 min; push aside.
-2. Scramble eggs 30 sec; set aside.
-3. Fry garlic, ginger, onion whites 20 sec.
-4. Add rice, press flat, leave 90 sec untouched -- bottom crisps and smokes.
-5. Pour in sauce, toss hard 2 min until glistening.
-6. Fold in egg, chicken, peas, carrots; 1 min more. Off heat, stir in butter and chilli crisp; top with greens.
+1. Heat 1 tbsp oil in a wok on high 1 min. Fry lap cheong 2 min; push aside.
+2. Add corn; leave 1 min untouched until edges char. Set aside.
+3. Scramble eggs 30 sec; set aside.
+4. Fry garlic, ginger, onion whites 20 sec.
+5. Add rice, press flat, leave 90 sec untouched -- bottom crisps and smokes.
+6. Pour in sauce, toss hard 2 min until glistening.
+7. Fold in egg, lap cheong, corn; 1 min more. Off heat, melt butter until nutty-brown; drizzle over, top with greens.
 
-Variations: halloumi instead of chicken, or a fried egg, yolk runny, on top.
-Tips: (1) Cold day-old rice stays separate -- warm rice clumps. (2) Don't stir the first 90 seconds -- the crust is where the smoke lives. (3) Sauce after the rice crisps, never before, or the grains steam and go soggy."""
-
-OUTPUT_NAME = "entry.txt"
+Variations: swap corn for kimchi, or top with a fried egg, yolk runny.
+Tips: (1) Chill rice overnight -- warm rice clumps. (2) Leave rice alone the full 90 sec -- the crust is the smoke. (3) Sauce only after the crust forms, or grains steam soggy.
+"""
 
 
 def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / OUTPUT_NAME
-    target.write_text(RECIPE + "\n", encoding="utf-8")
-    target.chmod(0o644)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(RECIPE)
+    os.chmod(path, 0o644)
 
 
 if __name__ == "__main__":
